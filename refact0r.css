@@ -1,19 +1,31 @@
-/* main.css */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/**
+ * @name Midnight Dev Kinetic
+ * @description Midnight theme refactored for developers — zero debug colors, GPU-only spring animations, and IDE/terminal micro-interactions.
+ * @version 2.0.0
+ * @author refact0r & Dev Kinetic v2.0
+ */
 
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* main.css */
 :root {
     container-name: root;
 
     --custom-guild-list-padding: 12px;
     --panel-backdrop-filter: none;
+    --blur-amount: 12px;
+    --bg-floating: color-mix(in hsl, var(--bg-4), transparent 20%);
 }
 
 body {
     container-name: body;
 
     /* font, change to '' for default discord font */
-    --font: 'figtree';
-    --code-font: '';
+    --font: 'Figtree';
+    --code-font: 'JetBrains Mono';
+
+    /* animation speed multiplier (0.75 = snappier, 1 = default, 1.25 = slower) */
+    --anim-speed: 1;
 
     /* sizes */
     --gap: 12px; /* spacing between panels */
@@ -25,6 +37,8 @@ body {
     --elevation-low: none;
     --elevation-medium: none;
     --elevation-high: none;
+
+    -webkit-font-smoothing: antialiased;
 }
 
 /* panel separation */
@@ -86,7 +100,7 @@ body {
 }
 
 .guilds_pog62O /* server list */ {
-    margin-bottom: calc(var(--custom-app-panels-height, 0) + var(--gap));
+    margin-bottom: calc(var(--custom-app-panels-height, 0px) + var(--gap));
     margin-right: var(--gap);
 }
 .guilds_pog62O + div:not(.sidebarList_pog62O) /* betterfolders */ {
@@ -103,7 +117,7 @@ body {
 }
 
 .sidebarList_pog62O /* channel list */ {
-    margin-bottom: calc(var(--custom-app-panels-height, 0) + var(--gap));
+    margin-bottom: calc(var(--custom-app-panels-height, 0px) + var(--gap));
     border-top: var(--border-thickness) solid var(--border-subtle) !important;
 
     &:hover {
@@ -574,9 +588,6 @@ body {
     --font-code: var(--code-font), 'gg mono', 'Source Code Pro', Consolas, Monaco, monospace;
 }
 
-[class*='scroll'] {
-    will-change: scroll-position;
-}
 .burstGlow_MmKct8 {
     display: none;
 }
@@ -766,7 +777,7 @@ body {
     --online: var(--green-2); /* change to #40a258 for default */
     --dnd: var(--red-2); /* change to #d83a41 for default */
     --idle: var(--yellow-2); /* change to #cc954c for default */
-    --streaming: var(--purple-2); /* change to ##9147ff for default */
+    --streaming: var(--purple-2); /* change to #9147ff for default */
     --offline: var(--text-4); /* change to #82838b for default offline color */
 
     /* border colors */
@@ -837,8 +848,6 @@ body {
         --background-surface-high: var(--bg-3);
         --background-surface-higher: var(--bg-3);
         --background-surface-highest: var(--bg-3);
-        /* --background-tile-gradient-pink-end: yellow;
-        --background-tile-gradient-pink-start: lime; */
         --badge-background-default: var(--accent-2);
         --badge-expressive-background-default: var(--accent-2);
         --badge-expressive-text-default: var(--text-0);
@@ -852,23 +861,23 @@ body {
         --border-normal: var(--border);
         --border-strong: var(--border);
         --border-subtle: var(--border);
-        --button-danger-background-disabled: lime;
-        --button-outline-brand-background-hover: blue;
-        --button-outline-brand-border-active: magenta;
+        --button-danger-background-disabled: color-mix(in hsl, var(--red-3), transparent 55%);
+        --button-outline-brand-background-hover: color-mix(in hsl, var(--accent-2), transparent 85%);
+        --button-outline-brand-border-active: var(--accent-2);
         --button-outline-primary-text: var(--text-1);
         --card-background-default: var(--bg-3);
-        --card-primary-pressed-bg: lime;
+        --card-primary-pressed-bg: var(--bg-2);
         --card-secondary-bg: var(--bg-2);
-        --card-secondary-pressed-bg: magenta;
+        --card-secondary-pressed-bg: var(--bg-1);
         --channel-icon: var(--text-4);
         --channel-text-area-placeholder: var(--text-5);
         --channels-default: var(--text-4);
         --channeltextarea-background: var(--border);
-        --chat-background: yellow;
+        --chat-background: var(--bg-4);
         --chat-background-default: var(--bg-3);
-        --chat-border: lime;
+        --chat-border: var(--border);
         --chat-text-muted: var(--text-5);
-        --checkbox-background-active: blue;
+        --checkbox-background-active: var(--accent-3);
         --checkbox-background-default: var(--bg-2);
         --checkbox-background-hover: var(--bg-1);
         --checkbox-background-selected-default: var(--accent-2);
@@ -879,60 +888,12 @@ body {
         --checkbox-border-selected-default: var(--button-border);
         --checkbox-border-selected-hover: var(--button-border);
         --checkbox-icon-active: var(--text-0);
-        --chip-blurple-dark-background: magenta;
-        --chip-blurple-dark-text: red;
-        --chip-blurple-light-background: yellow;
-        --chip-blurple-light-text: lime;
-        --chip-blurple-medium-background: blue;
-        --chip-blurple-medium-text: magenta;
-        --chip-gray-dark-background: red;
-        --chip-gray-dark-text: yellow;
-        --chip-gray-light-background: lime;
-        --chip-gray-light-text: blue;
-        --chip-gray-medium-background: magenta;
-        --chip-gray-medium-text: red;
-        --chip-green-dark-background: yellow;
-        --chip-green-dark-text: lime;
-        --chip-green-light-background: blue;
-        --chip-green-light-text: magenta;
-        --chip-green-medium-background: red;
-        --chip-green-medium-text: yellow;
-        --chip-orange-dark-background: lime;
-        --chip-orange-dark-text: blue;
-        --chip-orange-light-background: magenta;
-        --chip-orange-light-text: red;
-        --chip-orange-medium-background: yellow;
-        --chip-orange-medium-text: lime;
-        --chip-pink-dark-background: blue;
-        --chip-pink-dark-text: magenta;
-        --chip-pink-light-background: red;
-        --chip-pink-light-text: yellow;
-        --chip-pink-medium-background: lime;
-        --chip-pink-medium-text: blue;
-        --chip-purple-dark-background: magenta;
-        --chip-purple-dark-text: red;
-        --chip-purple-light-background: yellow;
-        --chip-purple-light-text: lime;
-        --chip-purple-medium-background: blue;
-        --chip-purple-medium-text: magenta;
-        --chip-red-dark-background: red;
-        --chip-red-dark-text: yellow;
-        --chip-red-light-background: lime;
-        --chip-red-light-text: blue;
-        --chip-red-medium-background: magenta;
-        --chip-red-medium-text: red;
-        --chip-yellow-dark-background: yellow;
-        --chip-yellow-dark-text: lime;
-        --chip-yellow-light-background: blue;
-        --chip-yellow-light-text: magenta;
-        --chip-yellow-medium-background: red;
-        --chip-yellow-medium-text: yellow;
         --content-inventory-media-seekbar-container: var(--bg-1);
         --content-inventory-overlay-text-primary: var(--text-2);
         --content-inventory-overlay-text-secondary: var(--text-3);
-        --context-menu-backdrop-background: red;
+        --context-menu-backdrop-background: var(--bg-floating);
         --control-brand-foreground: var(--accent-2);
-        --control-brand-foreground-new: lime;
+        --control-brand-foreground-new: var(--accent-1);
         --control-connect-background-active: var(--accent-5);
         --control-connect-background-default: var(--accent-4);
         --control-connect-background-hover: var(--accent-3);
@@ -1036,43 +997,8 @@ body {
         --control-secondary-text-active: var(--text-3);
         --control-secondary-text-default: var(--text-3);
         --control-secondary-text-hover: var(--text-3);
-        --creator-revenue-icon-gradient-end: blue;
-        --creator-revenue-icon-gradient-start: magenta;
-        --creator-revenue-info-box-background: red;
-        --creator-revenue-info-box-border: yellow;
-        --creator-revenue-locked-channel-icon: lime;
-        --creator-revenue-progress-bar: blue;
-        --embed-background: magenta;
-        --embed-background-alternate: red;
-        --experimental-avatar-embed-bg: yellow;
-        /* --expressive-gradient-blue-end: lime;
-        --expressive-gradient-blue-start: blue;
-        --expressive-gradient-green-end: magenta;
-        --expressive-gradient-green-start: red;
-        --expressive-gradient-nitro-green-end: yellow;
-        --expressive-gradient-nitro-green-start: lime;
-        --expressive-gradient-nitro-pink-end: blue;
-        --expressive-gradient-nitro-pink-start: magenta;
-        --expressive-gradient-pink-end: red;
-        --expressive-gradient-pink-start: yellow;
-        --expressive-gradient-purple-end: lime;
-        --expressive-gradient-purple-start: blue;
-        --expressive-gradient-tenure-badge-bronze-end: magenta;
-        --expressive-gradient-tenure-badge-bronze-start: red;
-        --expressive-gradient-tenure-badge-diamond-end: yellow;
-        --expressive-gradient-tenure-badge-diamond-start: lime;
-        --expressive-gradient-tenure-badge-emerald-end: blue;
-        --expressive-gradient-tenure-badge-emerald-start: magenta;
-        --expressive-gradient-tenure-badge-gold-end: red;
-        --expressive-gradient-tenure-badge-gold-start: yellow;
-        --expressive-gradient-tenure-badge-opal-end: lime;
-        --expressive-gradient-tenure-badge-opal-start: blue;
-        --expressive-gradient-tenure-badge-platinum-end: magenta;
-        --expressive-gradient-tenure-badge-platinum-start: red;
-        --expressive-gradient-tenure-badge-ruby-end: yellow;
-        --expressive-gradient-tenure-badge-ruby-start: lime;
-        --expressive-gradient-tenure-badge-silver-end: blue;
-        --expressive-gradient-tenure-badge-silver-start: magenta; */
+        --embed-background: var(--bg-3);
+        --embed-background-alternate: var(--bg-2);
         --gradient-progress-pill-background: var(--text-5);
         --home-background: var(--bg-4);
         --icon-default: var(--text-4);
@@ -1080,7 +1006,7 @@ body {
         --icon-feedback-info: var(--blue-1);
         --icon-feedback-positive: var(--green-1);
         --icon-feedback-warning: var(--yellow-1);
-        --icon-invert: magenta;
+        --icon-invert: var(--text-0);
         --icon-link: var(--text-4);
         --icon-muted: var(--text-5);
         --icon-status-dnd: var(--dnd);
@@ -1089,17 +1015,17 @@ body {
         --icon-status-online: var(--online);
         --icon-strong: var(--text-3);
         --icon-subtle: var(--text-4);
-        --icon-transparent: lime;
+        --icon-transparent: transparent;
         --icon-voice-muted: var(--accent-new);
         --input-background-default: var(--bg-3);
         --input-background-error-default: color-mix(in hsl, var(--red-2), transparent 90%);
         --input-border-active: var(--accent-2);
         --input-border-default: var(--border-light);
         --input-border-error-default: var(--red-2);
-        --input-border-error-hover: blue;
+        --input-border-error-hover: var(--red-1);
         --input-border-hover: var(--border);
-        --input-border-readonly: red;
-        --input-foreground-placeholder: yellow;
+        --input-border-readonly: var(--border-light);
+        --input-foreground-placeholder: var(--text-5);
         --input-icon-default: var(--text-4);
         --input-placeholder-text-default: var(--text-5);
         --input-text-default: var(--text-3);
@@ -1114,11 +1040,11 @@ body {
         --interactive-text-active: var(--text-3);
         --interactive-text-default: var(--text-4);
         --interactive-text-hover: var(--text-3);
-        --logo-primary: yellow;
+        --logo-primary: var(--text-1);
         --mention-background: color-mix(in hsl, var(--accent-2), transparent 90%);
         --mention-foreground: var(--accent-1);
-        --message-automod-background-default: lime;
-        --message-automod-background-hover: blue;
+        --message-automod-background-default: color-mix(in hsl, var(--red-2), transparent 90%);
+        --message-automod-background-hover: color-mix(in hsl, var(--red-2), transparent 85%);
         --message-background-hover: var(--message-hover);
         --message-highlight-background-default: var(--reply);
         --message-highlight-background-hover: var(--reply-hover);
@@ -1126,12 +1052,8 @@ body {
         --message-mentioned-background-hover: var(--mention-hover);
         --message-reacted-background-default: color-mix(in hsl, var(--accent-2), transparent 80%);
         --message-reacted-text-default: var(--text-2);
-        --mobile-background-scrim-opaque: magenta;
-        --mobile-expression-picker-background-default: red;
-        --mobile-text-heading-primary: yellow;
         --modal-background: var(--bg-4);
         --modal-footer-background: var(--bg-4);
-        --navigator-header-tint: lime;
         --notice-background-critical: var(--bg-3);
         --notice-background-info: var(--blue-3);
         --notice-background-positive: var(--green-3);
@@ -1140,18 +1062,11 @@ body {
         --notice-text-info: var(--text-0);
         --notice-text-positive: var(--text-0);
         --notice-text-warning: var(--text-0);
-        --overlay-backdrop-lightbox: yellow;
-        --panel-bg: lime;
-        --polls-normal-image-background: blue;
+        --overlay-backdrop-lightbox: hsl(0, 0%, 0%, 0.85);
+        --panel-bg: var(--bg-4);
+        --polls-normal-image-background: var(--bg-3);
         --polls-victor-fill: color-mix(in hsl, var(--green-2), transparent 90%);
         --polls-voted-fill: color-mix(in hsl, var(--accent-2), transparent 90%);
-        /* --premium-nitro-pink-text: magenta; */
-        --profile-gradient-note-background: red;
-        --profile-gradient-overlay: yellow;
-        --profile-gradient-overlay-synced-with-user-theme: lime;
-        --profile-gradient-role-pill-background: blue;
-        --profile-gradient-role-pill-border: magenta;
-        --profile-gradient-section-box: red;
         --progressbar-indicator-background: var(--accent-2);
         --progressbar-track-background: var(--bg-2);
         --radio-background-active: var(--bg-1);
@@ -1164,9 +1079,9 @@ body {
         --radio-border-hover: var(--border);
         --radio-border-selected-default: var(--button-border);
         --radio-border-selected-hover: var(--button-border);
-        --radio-foreground-active: yellow;
-        --radio-foreground-default: lime;
-        --radio-foreground-hover: blue;
+        --radio-foreground-active: var(--text-0);
+        --radio-foreground-default: var(--text-3);
+        --radio-foreground-hover: var(--text-2);
         --radio-thumb-background-active: var(--text-0);
         --reaction-background-active: var(--active);
         --reaction-background-default: var(--hover);
@@ -1181,64 +1096,60 @@ body {
         --reaction-text-default: var(--text-3);
         --reaction-text-hover: var(--text-2);
         --reaction-text-reacted-default: var(--text-1);
-        --redesign-button-active-background: red;
-        --redesign-button-active-pressed-background: yellow;
-        --redesign-button-active-text: lime;
-        --redesign-button-danger-background: blue;
-        --redesign-button-destructive-background: magenta;
-        --redesign-button-destructive-pressed-background: red;
-        --redesign-button-destructive-text: yellow;
+        --redesign-button-active-background: var(--active);
+        --redesign-button-active-pressed-background: var(--active-2);
+        --redesign-button-active-text: var(--text-1);
+        --redesign-button-danger-background: var(--red-3);
+        --redesign-button-destructive-background: var(--red-3);
+        --redesign-button-destructive-pressed-background: var(--red-5);
+        --redesign-button-destructive-text: var(--text-0);
         --redesign-button-overlay-alpha-background: hsl(0, 0%, 0%, 0.5);
         --redesign-button-overlay-alpha-pressed-background: hsl(0, 0%, 0%, 0.7);
         --redesign-button-overlay-alpha-text: var(--text-3);
-        --redesign-button-positive-background: red;
-        --redesign-button-premium-primary-pink-for-gradient: yellow;
-        --redesign-button-premium-primary-pressed-background: lime;
-        --redesign-button-premium-primary-purple-for-gradient: blue;
-        --redesign-button-premium-primary-purple-for-gradient-2: magenta;
-        --redesign-button-primary-alt-border: red;
-        --redesign-button-primary-background: yellow;
-        --redesign-button-primary-overlay-background: lime;
-        --redesign-button-primary-overlay-pressed-background: blue;
-        --redesign-button-primary-overlay-text: magenta;
-        --redesign-button-primary-pressed-background: red;
-        --redesign-button-primary-text: yellow;
+        --redesign-button-positive-background: var(--green-3);
+        --redesign-button-primary-alt-border: var(--border);
+        --redesign-button-primary-background: var(--accent-3);
+        --redesign-button-primary-overlay-background: var(--text-1);
+        --redesign-button-primary-overlay-pressed-background: var(--text-2);
+        --redesign-button-primary-overlay-text: var(--bg-4);
+        --redesign-button-primary-pressed-background: var(--accent-5);
+        --redesign-button-primary-text: var(--text-0);
         --redesign-button-secondary-background: var(--bg-2);
-        --redesign-button-secondary-border: blue;
-        --redesign-button-secondary-overlay-background: magenta;
-        --redesign-button-secondary-overlay-pressed-background: red;
-        --redesign-button-secondary-overlay-text: yellow;
+        --redesign-button-secondary-border: var(--border-light);
+        --redesign-button-secondary-overlay-background: hsl(0, 0%, 0%, 0.5);
+        --redesign-button-secondary-overlay-pressed-background: hsl(0, 0%, 0%, 0.7);
+        --redesign-button-secondary-overlay-text: var(--text-2);
         --redesign-button-secondary-pressed-background: var(--bg-1);
-        --redesign-button-secondary-pressed-border: blue;
+        --redesign-button-secondary-pressed-border: var(--border);
         --redesign-button-secondary-text: var(--text-3);
-        --redesign-button-selected-background: magenta;
-        --redesign-button-selected-pressed-background: red;
-        --redesign-button-selected-text: yellow;
-        --redesign-button-tertiary-background: lime;
-        --redesign-button-tertiary-pressed-background: blue;
-        --redesign-button-tertiary-pressed-text: magenta;
-        --redesign-button-tertiary-text: red;
-        --scrollbar-auto-scrollbar-color-thumb: yellow;
-        --scrollbar-auto-scrollbar-color-track: lime;
+        --redesign-button-selected-background: var(--active);
+        --redesign-button-selected-pressed-background: var(--active-2);
+        --redesign-button-selected-text: var(--text-1);
+        --redesign-button-tertiary-background: transparent;
+        --redesign-button-tertiary-pressed-background: var(--active);
+        --redesign-button-tertiary-pressed-text: var(--text-2);
+        --redesign-button-tertiary-text: var(--text-3);
+        --scrollbar-auto-scrollbar-color-thumb: var(--bg-1);
+        --scrollbar-auto-scrollbar-color-track: transparent;
         --scrollbar-auto-thumb: var(--bg-1);
         --scrollbar-auto-track: transparent;
         --scrollbar-thin-thumb: var(--bg-1);
         --scrollbar-thin-track: transparent;
         --slider-track-background: var(--bg-2);
         --spine-default: var(--text-5);
-        --spoiler-hidden-background: yellow;
-        --spoiler-hidden-background-hover: lime;
-        --spoiler-revealed-background: blue;
+        --spoiler-hidden-background: var(--bg-2);
+        --spoiler-hidden-background-hover: var(--bg-1);
+        --spoiler-revealed-background: var(--bg-3);
         --status-danger: var(--red-2);
         --status-online: var(--green-2);
         --status-positive: var(--green-2);
         --status-positive-background: var(--green-2);
-        --status-positive-text: magenta;
+        --status-positive-text: var(--text-0);
         --status-speaking: var(--green-2);
         --status-warning: var(--yellow-2);
-        --status-warning-background: red;
-        --status-warning-text: yellow;
-        --switch-background-active: lime;
+        --status-warning-background: var(--yellow-3);
+        --status-warning-text: var(--text-0);
+        --switch-background-active: var(--accent-3);
         --switch-background-default: var(--bg-2);
         --switch-background-hover: var(--bg-2);
         --switch-background-selected-default: var(--accent-2);
@@ -1249,30 +1160,18 @@ body {
         --switch-border-selected-hover: var(--border-hover);
         --switch-thumb-background-default: var(--text-3);
         --switch-thumb-background-selected-default: var(--text-0);
-        --switch-thumb-icon-active: blue;
-        --switch-thumb-icon-default: magenta;
+        --switch-thumb-icon-active: var(--accent-2);
+        --switch-thumb-icon-default: var(--bg-3);
         --text-brand: var(--accent-1);
-        /* --text-code: red;
-        --text-code-addition: yellow;
-        --text-code-builtin: lime;
-        --text-code-bullet: blue;
-        --text-code-comment: magenta;
-        --text-code-deletion: red;
-        --text-code-keyword: yellow;
-        --text-code-section: lime;
-        --text-code-string: blue;
-        --text-code-tag: magenta;
-        --text-code-title: red;
-        --text-code-variable: yellow; */
         --text-default: var(--text-3);
         --text-feedback-critical: var(--red-1);
         --text-feedback-info: var(--accent-1);
         --text-feedback-positive: var(--green-1);
         --text-feedback-warning: var(--yellow-1);
-        --text-invert: blue;
+        --text-invert: var(--text-0);
         --text-link: var(--accent-1);
         --text-muted: var(--text-5);
-        --text-overlay-dark: magenta;
+        --text-overlay-dark: var(--bg-4);
         --text-overlay-light: var(--text-0);
         --text-status-dnd: var(--dnd);
         --text-status-idle: var(--idle);
@@ -1281,8 +1180,8 @@ body {
         --text-strong: var(--text-2);
         --text-subtle: var(--text-4);
         --textbox-markdown-syntax: var(--text-4);
-        --thread-channel-spine: blue;
-        --user-profile-activity-toolbar-background: magenta;
+        --thread-channel-spine: var(--text-5);
+        --user-profile-activity-toolbar-background: var(--bg-3);
         --user-profile-background-hover: var(--hover);
         --user-profile-border: var(--border);
         --user-profile-note-background-focus: var(--bg-4);
@@ -1850,23 +1749,6 @@ body {
     .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'].selected_JJ-hgR > .childWrapper_JJ-hgR::before {
         transform: rotate(-360deg) scale(0.84);
     }
-
-    @container body style(--animations: on) {
-        .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR {
-            transition:
-                background-color var(--dur-mid) ease,
-                box-shadow var(--dur-mid) var(--ease-expo-out);
-        }
-        .wrapper_JJ-hgR[data-list-item-id='guildsnav___home']:hover > .childWrapper_JJ-hgR,
-        .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'].selected_JJ-hgR > .childWrapper_JJ-hgR {
-            box-shadow: 0 0 14px color-mix(in hsl, var(--accent-2), transparent 65%);
-        }
-        .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR::before {
-            transition:
-                background-color var(--dur-fast) ease-out,
-                transform var(--dms-icon-svg-transition);
-        }
-    }
 }
 
 @container body style(--custom-dms-icon: hide) {
@@ -2035,6 +1917,8 @@ body {
     /* Fix header icons and window controls overlap */
     .base_pog62O {
         --button-count: 0;
+        /* Mac / Vesktop default margin */
+        --top-bar-right-margin: calc(32px * var(--button-count) + var(--button-count) * var(--space-xs));
 
         /* Supports up to 6 buttons */
         &:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(1)) {
@@ -2076,10 +1960,6 @@ body {
                 }
             }
         }
-    }
-    /* Mac / Vesktop users */
-    .base_pog62O {
-        --top-bar-right-margin: calc(32px * var(--button-count) + var(--button-count) * var(--space-xs));
     }
     /* VC popout */
     .popout_9Aa-7R:has(> .titleBar_9Aa-7R) {
@@ -2164,11 +2044,6 @@ body {
 }
 
 /* transparency-blur.css */
-:root {
-    --blur-amount: 12px;
-    --bg-floating: color-mix(in hsl, var(--bg-4), transparent 20%);
-}
-
 @property --panel-blur {
     syntax: 'off | on';
     inherits: false;
@@ -2280,7 +2155,7 @@ body {
 
 /* Extra spacing for CallTimer plugin */
 .connection_9U6LUN:has(> .inner_9U6LUN .labelWrapper_4LJE6I > a .lineClamp1_MMUIw6 p) {
-    padding: calc(var(--custom-guild-list-padding) - var(--custom-panels-spacing) + 4px) 0;
+    padding: calc(var(--custom-guild-list-padding) - var(--custom-panels-spacing, 0px) + 4px) 0;
 }
 
 /* window-controls.css */
@@ -2318,12 +2193,6 @@ body {
         width: var(--window-control-size);
         border-radius: 50%;
     }
-    .winButton_3zSH5d:hover::after {
-        filter: brightness(0.7);
-    }
-    .winButton_3zSH5d:active::after {
-        transform: scale(0.9);
-    }
     .winButtonClose_3zSH5d::after {
         background-color: var(--dnd) !important;
     }
@@ -2332,6 +2201,15 @@ body {
     }
     .winButtonMinMax_3zSH5d:nth-child(2)::after {
         background-color: var(--online) !important;
+    }
+
+    @container body style(--animations: off) {
+        .winButton_3zSH5d:hover::after {
+            filter: brightness(0.7);
+        }
+        .winButton_3zSH5d:active::after {
+            transform: scale(0.9);
+        }
     }
 }
 
@@ -2346,22 +2224,29 @@ body {
 }
 
 /* ==========================================================================
-   animations.css — DEV KINETIC MOTION (IDE / Terminal Style Animations)
-   (Midnight Discord Theme için özel GPU hızlandırmalı animasyon paketi)
+   animations.css — DEV KINETIC MOTION v2.0
+   Zero-Repaint Compositor Animations · True Spring Physics · IDE Micro-Interactions
    ========================================================================== */
 
 body {
-    /* Hareket eğrileri (Raycast / Linear / Zed tarzı yay & keskin sönümleme) */
-    --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+    /* Hareket eğrileri (Gerçek sönümlü yay fiziği + fallback) */
+    --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    --ease-snappy: cubic-bezier(0.2, 0.9, 0.25, 1);
+    --ease-spring: linear(
+        0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
+        1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%,
+        1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%,
+        0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+    );
 
-    /* Süreler */
-    --dur-fast: 150ms;
-    --dur-mid: 240ms;
-    --dur-slow: 380ms;
-    --list-item-transition: var(--dur-mid) var(--ease-expo-out);
-    --dms-icon-svg-transition: 0.45s var(--ease-spring);
+    /* Süreler (tek yerden --anim-speed ile ölçeklenir) */
+    --dur-micro: calc(110ms * var(--anim-speed));
+    --dur-fast: calc(160ms * var(--anim-speed));
+    --dur-mid: calc(250ms * var(--anim-speed));
+    --dur-spring: calc(420ms * var(--anim-speed));
+    --list-item-transition: var(--dur-mid) var(--ease-fluid);
+    --dms-icon-svg-transition: var(--dur-spring) var(--ease-spring);
 }
 
 @property --animations {
@@ -2370,11 +2255,11 @@ body {
     initial-value: on;
 }
 
-/* ---------- Keyframes ---------- */
+/* ---------- Compositor-Only Keyframes ---------- */
 @keyframes devStreamIn {
     0% {
         opacity: 0;
-        transform: translate3d(0, 8px, 0);
+        transform: translate3d(0, 8px, 0) scale(0.994);
     }
     100% {
         opacity: 1;
@@ -2393,10 +2278,21 @@ body {
     }
 }
 
+@keyframes devPopoverIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 4px, 0) scale(0.94);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 @keyframes devModalIn {
     0% {
         opacity: 0;
-        transform: translate3d(0, 12px, 0) scale(0.95);
+        transform: translate3d(0, 12px, 0) scale(0.96);
     }
     100% {
         opacity: 1;
@@ -2415,45 +2311,58 @@ body {
     }
 }
 
-@keyframes devBeaconPulse {
-    0%, 100% {
-        box-shadow: 0 0 0 0 color-mix(in hsl, var(--accent-2), transparent 35%);
-        opacity: 1;
+@keyframes devBadgePop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
     }
-    50% {
-        box-shadow: 0 0 0 5px color-mix(in hsl, var(--accent-2), transparent 100%);
-        opacity: 0.85;
+    100% {
+        opacity: 1;
+        transform: none;
     }
 }
 
-@keyframes devGutterGlow {
+@keyframes devRadarPing {
+    0% {
+        transform: scale(1);
+        opacity: 0.65;
+    }
+    70%, 100% {
+        transform: scale(2.8);
+        opacity: 0;
+    }
+}
+
+@keyframes devGutterPulse {
     0%, 100% {
-        opacity: 0.85;
-        filter: brightness(1);
+        opacity: 0.68;
     }
     50% {
         opacity: 1;
-        filter: brightness(1.25);
     }
 }
 
 @keyframes devScanSweep {
     0% {
-        transform: translateX(-100%);
+        transform: translate3d(-100%, 0, 0);
         opacity: 0;
     }
     25% {
         opacity: 1;
     }
     100% {
-        transform: translateX(100%);
+        transform: translate3d(100%, 0, 0);
         opacity: 0;
     }
 }
 
 @keyframes devCursorBlink {
-    0%, 49% { opacity: 1; }
-    50%, 100% { opacity: 0.35; }
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0.35;
+    }
 }
 
 @container body style(--animations: on) {
@@ -2467,29 +2376,26 @@ body {
     .side_6zZYhF .item_6zZYhF {
         position: relative;
         transition:
-            transform var(--dur-mid) var(--ease-expo-out),
+            transform var(--dur-mid) var(--ease-fluid),
             background-color var(--dur-fast) ease,
             color var(--dur-fast) ease;
-        will-change: transform;
     }
 
-    /* Hover'da sıfır layout-reflow ile kayma */
     .wrapper_TNyK-N:hover .link_TNyK-N,
     .container_J1Adu_:hover,
     .channel_zln_tS:hover {
-        transform: translate3d(7px, 0, 0);
+        transform: translate3d(6px, 0, 0);
     }
 
-    /* Tıklama anında mikro dokunsal tepki */
     .wrapper_TNyK-N:active .link_TNyK-N,
     .container_J1Adu_:active,
     .channel_zln_tS:active,
     .side_6zZYhF .item_6zZYhF:active {
-        transform: translate3d(4px, 0, 0) scale(0.985);
-        transition-duration: 90ms;
+        transform: translate3d(3px, 0, 0) scale(0.985);
+        transition-duration: var(--dur-micro);
     }
 
-    /* Kanal & DM sol kenarında beliren IDE aktif satır imleci */
+    /* IDE aktif satır imleci (hover'da + seçili DM'de yanar) */
     .wrapper_TNyK-N .link_TNyK-N::before,
     .channel_zln_tS::before,
     .container_J1Adu_::before {
@@ -2506,7 +2412,7 @@ body {
         opacity: 0;
         pointer-events: none;
         transition:
-            transform var(--dur-mid) var(--ease-spring),
+            transform var(--dur-spring) var(--ease-spring),
             opacity var(--dur-fast) ease;
     }
 
@@ -2517,17 +2423,22 @@ body {
         opacity: 1;
     }
 
-    /* Kanal ikonu hover'da hafifçe canlanır */
+    .channel_zln_tS:has(.interactive_zln_tS.interactiveSelected_zln_tS)::before {
+        transform: translate3d(0, -50%, 0) scaleY(0.85);
+        opacity: 0.85;
+    }
+
+    /* Kanal ikonu yaylı mikro tepki */
     .wrapper_TNyK-N .icon_TNyK-N {
         transition:
-            transform var(--dur-mid) var(--ease-spring),
+            transform var(--dur-spring) var(--ease-spring),
             color var(--dur-fast) ease;
     }
     .wrapper_TNyK-N:hover .icon_TNyK-N {
-        transform: scale(1.12);
+        transform: scale(1.14) rotate(-4deg);
     }
 
-    /* Ayar sekmelerinde CLI prompt oku (›) */
+    /* Ayar sekmelerinde JetBrains Mono CLI prompt oku (›) */
     .side_6zZYhF .item_6zZYhF {
         padding-left: 14px;
     }
@@ -2541,8 +2452,9 @@ body {
         top: 50%;
         transform: translate3d(-6px, -52%, 0);
         opacity: 0;
+        pointer-events: none;
         transition:
-            transform var(--dur-mid) var(--ease-expo-out),
+            transform var(--dur-mid) var(--ease-fluid),
             opacity var(--dur-fast) ease;
     }
     .side_6zZYhF .item_6zZYhF:hover {
@@ -2557,15 +2469,23 @@ body {
         animation: devCursorBlink 1.3s steps(1) infinite;
     }
 
-    /* Okunmamış kanal noktası — canlı CI/CD status LED pulse */
+    /* Okunmamış kanal noktası — 100% GPU compositor radar pinging */
     .unread_TNyK-N {
         border-radius: 50%;
         width: 7px;
         height: 7px;
         margin-left: -3px;
         background-color: var(--accent-2);
-        transition: transform var(--dur-mid) var(--ease-spring);
-        animation: devBeaconPulse 2.4s ease-in-out infinite;
+        transition: transform var(--dur-spring) var(--ease-spring);
+    }
+    .unread_TNyK-N::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: var(--accent-2);
+        pointer-events: none;
+        animation: devRadarPing 2.6s ease-out infinite;
     }
     .wrapper_TNyK-N:hover .unread_TNyK-N {
         transform: translate3d(4px, 0, 0) scale(1.2);
@@ -2575,34 +2495,40 @@ body {
     }
 
     /* ======================================================================
-       2. SUNUCU LİSTESİ & DMS BUTONU — Manyetik Dock Fiziği
+       2. SUNUCU DOCK'U & DMS BUTONU — Manyetik Yay Fiziği
        ====================================================================== */
     .listItem_rwEpIL {
-        transition: transform var(--dur-mid) var(--ease-spring);
+        transition: transform var(--dur-spring) var(--ease-spring);
     }
     .listItem_rwEpIL:hover {
-        transform: translate3d(0, -1px, 0) scale(1.06);
+        transform: translate3d(0, -1px, 0) scale(1.07);
     }
     .listItem_rwEpIL:active {
-        transform: scale(0.94);
-        transition-duration: 90ms;
+        transform: scale(0.93);
+        transition-duration: var(--dur-micro);
     }
 
-    /* Seçili sunucu çubuğu akıcı geçiş + hafif neon aura */
+    /* Seçili sunucu çubuğu yaylı boy/konum geçişi */
     .item__o8_Xq {
         transition:
-            height var(--dur-mid) var(--ease-spring),
-            transform var(--dur-mid) var(--ease-spring),
-            background-color var(--dur-fast) ease,
-            box-shadow var(--dur-mid) ease;
-        box-shadow: 0 0 8px color-mix(in hsl, var(--accent-2), transparent 55%);
+            height var(--dur-spring) var(--ease-spring),
+            transform var(--dur-spring) var(--ease-spring),
+            background-color var(--dur-fast) ease;
     }
 
-    /* DMS ikonu (eski ölü kodu düzelten yaylı dönüş + aura) */
+    /* Yeni sunucu (+) butonu mekanik 90° dönüş */
+    .circleIconButton_g8YUxD svg {
+        transition: transform var(--dur-spring) var(--ease-spring);
+    }
+    .circleIconButton_g8YUxD:hover svg {
+        transform: rotate(90deg);
+    }
+
+    /* DMS ikonu tek merkezden yaylı dönüş + aura */
     .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR {
         transition:
             background-color var(--dur-mid) ease,
-            box-shadow var(--dur-mid) var(--ease-expo-out);
+            box-shadow var(--dur-mid) var(--ease-fluid);
     }
     .wrapper_JJ-hgR[data-list-item-id='guildsnav___home']:hover > .childWrapper_JJ-hgR,
     .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'].selected_JJ-hgR > .childWrapper_JJ-hgR {
@@ -2621,7 +2547,7 @@ body {
     }
 
     /* ======================================================================
-       3. PANELLER & CHATBAR — IDE Aktif Bölme Odağı + Scanline
+       3. ANODİZE IDE PANELLERİ & KOMUT SATIRI CHATBAR (Zero-Overdraw)
        ====================================================================== */
     .guilds_pog62O,
     .sidebarList_pog62O,
@@ -2634,8 +2560,8 @@ body {
     .nowPlayingColumn_zrUwGA,
     .searchResultsWrap_QHVbp3 {
         transition:
-            border-color var(--dur-mid) var(--ease-expo-out),
-            box-shadow var(--dur-slow) var(--ease-expo-out);
+            border-color var(--dur-mid) var(--ease-fluid),
+            box-shadow var(--dur-mid) var(--ease-fluid);
     }
 
     .guilds_pog62O:hover,
@@ -2645,18 +2571,17 @@ body {
     .chatContent_z_gUBg:hover,
     .messagesWrapper_8AE1Qq:hover,
     .container_86es0b:hover {
-        box-shadow:
-            0 0 0 1px color-mix(in hsl, var(--accent-2), transparent 82%),
-            0 8px 24px -12px hsl(0 0% 0% / 0.45);
+        border-color: color-mix(in hsl, var(--accent-2), var(--border-hover) 58%) !important;
+        box-shadow: inset 0 1px 0 0 color-mix(in hsl, var(--accent-1), transparent 72%);
     }
 
-    /* Chatbar odaklandığında (yazarken) IDE komut satırı halkası + üst tarama ışığı */
+    /* Chatbar odak halkası + GPU tarama ışığı */
     .channelTextArea_z_gUBg {
         position: relative;
         overflow: hidden;
         transition:
-            border-color var(--dur-mid) var(--ease-expo-out),
-            box-shadow var(--dur-mid) var(--ease-expo-out);
+            border-color var(--dur-mid) var(--ease-fluid),
+            box-shadow var(--dur-mid) var(--ease-fluid);
     }
     .channelTextArea_z_gUBg::after {
         content: '';
@@ -2671,112 +2596,111 @@ body {
             color-mix(in hsl, var(--accent-1), transparent 20%) 50%,
             transparent 100%
         );
-        transform: translateX(-100%);
+        transform: translate3d(-100%, 0, 0);
         opacity: 0;
         pointer-events: none;
     }
     .channelTextArea_z_gUBg:focus-within {
         border-color: color-mix(in hsl, var(--accent-2), transparent 30%) !important;
-        box-shadow:
-            0 0 0 2px color-mix(in hsl, var(--accent-2), transparent 84%),
-            0 0 20px -6px color-mix(in hsl, var(--accent-2), transparent 65%);
+        box-shadow: 0 0 0 2px color-mix(in hsl, var(--accent-2), transparent 84%);
     }
     .channelTextArea_z_gUBg:focus-within::after {
-        animation: devScanSweep 0.85s var(--ease-expo-out) 1;
+        animation: devScanSweep calc(800ms * var(--anim-speed)) var(--ease-fluid) 1;
     }
 
-    /* Mesaj gönderme ikonu hover'da fırlamaya hazır mikro hareket */
+    /* Dosya ekle (+) ikonu yaylı dönüş */
+    .attachButton_2x8-Qn svg {
+        transition: transform var(--dur-spring) var(--ease-spring);
+    }
+    .attachButton_2x8-Qn:hover svg {
+        transform: rotate(90deg);
+    }
+
+    /* Gönder ikonu fırlamaya hazır mikro hareket */
     .activeButtonChild_plpOf8 {
-        transition: transform var(--dur-mid) var(--ease-spring), filter var(--dur-fast) ease;
+        transition: transform var(--dur-spring) var(--ease-spring);
     }
     #app-mount .button_plpOf8:hover .activeButtonChild_plpOf8 {
-        transform: translate3d(2px, -1px, 0) scale(1.1);
-        filter: drop-shadow(0 0 6px color-mix(in hsl, var(--accent-2), transparent 35%));
+        transform: translate3d(2px, -1px, 0) scale(1.12);
     }
 
     /* ======================================================================
-       4. MESAJ AKIŞI, KOD BLOKLARI & EMBED'LER — Terminal Log Akışı
+       4. MESAJ AKIŞI, KOD BLOKLARI, EMBED'LER & REAKSİYONLAR
        ====================================================================== */
     .message_SY_P2T {
-        animation: devStreamIn 220ms var(--ease-expo-out);
+        animation: devStreamIn calc(200ms * var(--anim-speed)) var(--ease-snap);
         transition: background-color var(--dur-fast) ease;
     }
 
-    /* Mention / Reply sol şeritleri — IDE git-diff / diagnostic nefesi */
+    /* Mention / Reply sol şeritleri — pure opacity (zero-paint) */
     .message_SY_P2T.mentioned_SY_P2T::before,
     .replying_SY_P2T::before,
     .ephemeral_SY_P2T::before {
-        animation: devGutterGlow 2.8s ease-in-out infinite;
+        animation: devGutterPulse 2.8s ease-in-out infinite;
     }
 
-    /* Mesaj üstü hızlı eylem çubuğu (reply, react, edit...) */
-    .popover_DpHsW6 {
-        animation: devPaletteIn 160ms var(--ease-expo-out);
-        transition: box-shadow var(--dur-fast) ease;
-    }
-
-    /* Kod blokları (.hljs) — Etkileşimli IDE hücresi hissi */
+    /* Kod blokları (.hljs) — Etkileşimli IDE hücresi */
     .hljs {
         position: relative;
         border: 1px solid var(--border-subtle) !important;
         border-left: 3px solid color-mix(in hsl, var(--accent-2), transparent 45%) !important;
         transition:
-            border-color var(--dur-mid) var(--ease-expo-out),
-            box-shadow var(--dur-mid) var(--ease-expo-out),
-            transform var(--dur-mid) var(--ease-expo-out);
+            border-color var(--dur-mid) var(--ease-fluid),
+            transform var(--dur-mid) var(--ease-fluid);
     }
     .hljs:hover {
         border-color: var(--border-hover) !important;
         border-left-color: var(--accent-1) !important;
-        box-shadow: 0 8px 22px -12px hsl(0 0% 0% / 0.55);
         transform: translate3d(0, -1px, 0);
     }
 
     /* Embed kartları */
     .embedFull_XyW1ZT {
         transition:
-            transform var(--dur-mid) var(--ease-expo-out),
-            box-shadow var(--dur-mid) var(--ease-expo-out),
+            transform var(--dur-mid) var(--ease-fluid),
             border-color var(--dur-fast) ease;
     }
     .embedFull_XyW1ZT:hover {
-        transform: translate3d(2px, -1px, 0);
-        box-shadow: 0 10px 24px -14px hsl(0 0% 0% / 0.6);
+        transform: translate3d(3px, 0, 0);
     }
 
-    /* Görsel kapsayıcıları */
-    .imageWrapper_W6wEGA {
-        transition: transform var(--dur-mid) var(--ease-expo-out);
+    /* Görseller & GIF seçici mikro zoom */
+    .imageWrapper_W6wEGA,
+    .result_H8nOze {
+        transition: transform var(--dur-mid) var(--ease-fluid);
     }
     .imageWrapper_W6wEGA:hover {
-        transform: scale(1.012);
+        transform: scale(1.015);
+    }
+    .result_H8nOze:hover {
+        transform: scale(1.03);
     }
 
-    /* Reaksiyonlar — yaylı pop */
+    /* Reaksiyonlar — yaylı pop & basma geri tepmesi */
     .reaction_MmKct8,
     .reactionBtn_MmKct8 {
         transition:
-            transform var(--dur-mid) var(--ease-spring),
+            transform var(--dur-spring) var(--ease-spring),
             background-color var(--dur-fast) ease,
             border-color var(--dur-fast) ease;
     }
     .reaction_MmKct8:hover,
     .reactionBtn_MmKct8:hover {
-        transform: translate3d(0, -2px, 0) scale(1.06);
+        transform: translate3d(0, -2px, 0) scale(1.07);
     }
     .reaction_MmKct8:active,
     .reactionBtn_MmKct8:active {
         transform: scale(0.92);
-        transition-duration: 80ms;
+        transition-duration: var(--dur-micro);
     }
 
-    /* "Yazıyor..." çubuğu canlı giriş */
-    .typing_U9Tvvz {
-        animation: devStreamIn 180ms var(--ease-expo-out);
+    /* Bildirim sayacı rozetleri */
+    .numberBadge_lMvXrQ {
+        animation: devBadgePop var(--dur-spring) var(--ease-spring);
     }
 
     /* ======================================================================
-       5. MENÜLER, POPOUT'LAR & MODALLAR — Command Palette Açılışı
+       5. MENÜLER, POPOUT'LAR, TOOLTIP & MODALLAR — Command Palette
        ====================================================================== */
     .menu_M3qk4j,
     .autocomplete_rg6La1,
@@ -2786,63 +2710,96 @@ body {
     .popout_j5xNzb,
     .outer_P1YEjQ.user-profile-popout {
         transform-origin: top center;
-        animation: devPaletteIn 200ms var(--ease-expo-out);
+        animation: devPaletteIn calc(190ms * var(--anim-speed)) var(--ease-fluid);
+    }
+
+    .popover_DpHsW6 {
+        transform-origin: bottom right;
+        animation: devPopoverIn calc(150ms * var(--anim-speed)) var(--ease-fluid);
     }
 
     .root__KoJTP,
     .container_dvN-MP {
-        animation: devModalIn 240ms var(--ease-expo-out);
+        animation: devModalIn calc(230ms * var(--anim-speed)) var(--ease-fluid);
     }
 
     .tooltip_3_v8qp,
     .tooltipLayer_ZDdyhE > div {
-        animation: devTooltipIn 130ms var(--ease-expo-out);
+        animation: devTooltipIn calc(120ms * var(--anim-speed)) var(--ease-snap);
+    }
+
+    .typing_U9Tvvz {
+        animation: devStreamIn calc(180ms * var(--anim-speed)) var(--ease-fluid);
+    }
+
+    .newMessagesBar_j9Vvzj,
+    .notice_Q02kKo,
+    .notice_6g5Jai {
+        animation: devPaletteIn calc(210ms * var(--anim-speed)) var(--ease-fluid);
+        transition:
+            transform var(--dur-fast) var(--ease-fluid),
+            filter var(--dur-fast) ease;
+    }
+    .newMessagesBar_j9Vvzj:hover {
+        transform: translate3d(0, 1px, 0);
+        filter: brightness(1.08);
     }
 
     /* ======================================================================
-       6. MİKRO ETKİLEŞİMLER — Toolbar, User Panel, Pencere Butonları
+       6. MİKRO ETKİLEŞİMLER — Switch'ler, Toolbar, User Panel & Pencere Noktaları
        ====================================================================== */
+    .vc-switch-container,
+    .switchIndicator_9AraPt {
+        transition:
+            background-color var(--dur-fast) ease,
+            border-color var(--dur-fast) ease,
+            transform var(--dur-spring) var(--ease-spring);
+    }
+    .vc-switch-container:active,
+    .switchIndicator_9AraPt:active {
+        transform: scale(0.95);
+    }
+
     .clickable_ybUK7Z .icon_ybUK7Z,
     .clickable_fErCLM {
         transition:
-            transform var(--dur-mid) var(--ease-spring),
+            transform var(--dur-spring) var(--ease-spring),
             color var(--dur-fast) ease;
     }
     .clickable_ybUK7Z:hover .icon_ybUK7Z,
     .clickable_fErCLM:hover {
-        transform: translate3d(0, -1px, 0) scale(1.12);
+        transform: translate3d(0, -1px, 0) scale(1.13);
     }
     .clickable_ybUK7Z:active .icon_ybUK7Z,
     .clickable_fErCLM:active {
         transform: scale(0.9);
-        transition-duration: 80ms;
+        transition-duration: var(--dur-micro);
     }
 
-    /* User panel butonları (mikrofon, kulaklık, ayarlar) */
+    /* User panel butonları */
     .container_g6VwXp .button_Y-8oZW {
         transition:
-            transform var(--dur-mid) var(--ease-spring),
+            transform var(--dur-spring) var(--ease-spring),
             background-color var(--dur-fast) ease;
     }
     .container_g6VwXp .button_Y-8oZW:hover {
-        transform: translate3d(0, -1px, 0) scale(1.08);
+        transform: translate3d(0, -1px, 0) scale(1.09);
     }
     .container_g6VwXp .button_Y-8oZW:active {
         transform: scale(0.92);
-        transition-duration: 80ms;
+        transition-duration: var(--dur-micro);
     }
-    /* Ayarlar dişlisi hover'da pürüzsüz döner */
     .container_g6VwXp .button_Y-8oZW:last-child svg {
-        transition: transform 0.5s var(--ease-expo-out);
+        transition: transform calc(480ms * var(--anim-speed)) var(--ease-fluid);
     }
     .container_g6VwXp .button_Y-8oZW:last-child:hover svg {
         transform: rotate(90deg);
     }
 
-    /* Pencere kontrol noktaları (macOS tarzı ışıklı tepki) */
+    /* Pencere kontrol noktaları */
     .winButton_3zSH5d::after {
         transition:
-            transform var(--dur-mid) var(--ease-spring),
+            transform var(--dur-spring) var(--ease-spring),
             box-shadow var(--dur-fast) ease,
             filter var(--dur-fast) ease;
     }
@@ -2861,16 +2818,7 @@ body {
     }
     .winButton_3zSH5d:active::after {
         transform: scale(0.86);
-    }
-
-    /* Yeni mesajlar üst bildirim çubuğu */
-    .newMessagesBar_j9Vvzj {
-        animation: devPaletteIn 220ms var(--ease-expo-out);
-        transition: transform var(--dur-fast) var(--ease-expo-out), filter var(--dur-fast) ease;
-    }
-    .newMessagesBar_j9Vvzj:hover {
-        transform: translate3d(0, 1px, 0);
-        filter: brightness(1.08);
+        transition-duration: var(--dur-micro);
     }
 }
 
